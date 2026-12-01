@@ -400,6 +400,13 @@ export default {
 
   .el-tour__content {
     border: 1px solid $app-primary-color;
+    text-align: left;
+    white-space: normal;
+
+    &,
+    * {
+      word-break: normal;
+    }
   }
 
   .el-tour__arrow {
@@ -421,28 +428,50 @@ export default {
 
   .el-tour-buttons {
     .el-button {
-      font-family: inherit;
+      box-sizing: border-box !important;
+      height: 24px;
+      min-width: 0;
+      padding: 5px 11px !important;
+      font-family: inherit !important;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      border-width: 1px !important;
+      border-style: solid !important;
+      border-radius: 3px;
+      box-shadow: none;
 
       &.el-button--primary {
-        background-color: $app-primary-color;
-        border-color: $app-primary-color;
+        &,
+        &:focus,
+        &:active {
+          color: white !important;
+          background-color: $app-primary-color !important;
+          border-color: $app-primary-color !important;
+        }
 
         &:hover,
         &.is-key-pressed {
-          background-color: #ac76c5;
-          border-color: #ac76c5;
+          color: white !important;
+          background-color: #ac76c5 !important;
+          border-color: #ac76c5 !important;
         }
       }
 
-      // "Previous", el-tour gives it no type, it follows the plain buttons of the maps viewer
       &:not(.el-button--primary) {
+        color: #606266 !important;
+        background-color: white !important;
+        border-color: #dcdfe6 !important;
+
         &:hover,
         &:focus,
         &:active,
         &.is-key-pressed {
-          color: $app-primary-color;
-          background-color: #f3e6f9;
-          border-color: #cd99e5;
+          color: $app-primary-color !important;
+          background-color: #f3e6f9 !important;
+          border-color: #cd99e5 !important;
         }
       }
     }
@@ -531,6 +560,8 @@ export default {
 
 // HTML of the description, e.g. paragraphs and lists, also used by `HelpModeHover`
 .help-mode-tour__description {
+  line-height: 1.3;
+
   p {
     margin: 0 0 8px;
 

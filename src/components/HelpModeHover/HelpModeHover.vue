@@ -493,19 +493,36 @@ html.help-mode-hover-over {
     font-weight: 500;
   }
 
+  // Set in full and !important as the host app can restyle every el-button with !important.
   .help-mode-hover__exit.el-button {
+    box-sizing: border-box !important;
     height: 22px;
-    padding: 0 10px;
-    font-family: inherit;
-    font-size: 12px;
-    color: $app-primary-color;
-    background-color: white;
-    border-color: white;
+    min-width: 0;
+    margin: 0;
+    padding: 0 10px !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    border-width: 1px !important;
+    border-style: solid !important;
+    border-radius: 3px;
+    box-shadow: none;
+
+    &,
+    &:focus,
+    &:active {
+      color: $app-primary-color !important;
+      background-color: white !important;
+      border-color: white !important;
+    }
 
     &:hover {
-      color: $app-primary-color;
-      background-color: #f3e6f9;
-      border-color: #f3e6f9;
+      color: $app-primary-color !important;
+      background-color: #f3e6f9 !important;
+      border-color: #f3e6f9 !important;
     }
   }
 }
@@ -516,15 +533,27 @@ html.help-mode-hover-over {
   border: 1px solid $app-primary-color;
   border-radius: 4px;
   pointer-events: none;
+  // To prevent the host app from changing the background color.
+  --el-bg-color-overlay: white;
+  --el-popover-bg-color: white;
+  background: white !important;
+  text-align: left;
+  white-space: normal;
+
+  &,
+  * {
+    word-break: normal;
+  }
 
   .el-popper__arrow::before {
+    background: white !important;
     border-color: $app-primary-color;
   }
 
   .help-mode-hover__description {
     margin-top: 8px;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.3;
     color: $grey;
   }
 }

@@ -1,5 +1,6 @@
 <template>
   <el-tooltip
+    ref="tooltip"
     :content="textLabel"
     placement="bottom"
     :hide-after="autoHideTimeout"
@@ -96,6 +97,18 @@ export default {
         this.textLabel = 'Error trying to copy to clipboard!';
         this.$emit('copied', { status: 'error' });
       }
+
+      this.updateTooltipPosition();
+    },
+    /**
+     * Re-position the tooltip after its text changes (e.g. to "Copied!").
+     * Element Plus only follows the tooltip's size when its content was mounted while
+     * hidden; the content of a non-persistent tooltip is mounted when it opens, so the
+     * tooltip would keep the old text's position and its arrow would be off its body.
+     */
+    updateTooltipPosition: async function () {
+      await this.$nextTick();
+      this.$refs.tooltip?.updatePopper?.();
     },
     resetSettings: function () {
       this.autoHideTimeout = 0;
